@@ -15,16 +15,17 @@ public class BurgerTest {
 
     private Burger burger;
 
-    private static final String BUNTYPE = "Ржанная";
-    private static final float BUNPRICE = 14.6f;
+    private static final String BUN_TYPE = "Ржанная";
+    private static final float BUN_PRICE = 14.6f;
 
-    private static final String SAUCENAME = "Барбекю";
-    private static final IngredientType SAUCETYPE = IngredientType.SAUCE;
-    private static final float SAUCEPRICE = 23.3f;
+    private static final String SAUCE_NAME = "Барбекю";
+    private static final IngredientType SAUCE_TYPE = IngredientType.SAUCE;
+    private static final float SAUCE_PRICE = 23.3f;
 
-    private static final String FILLINGNAME = "Наггетс";
-    private static final IngredientType FILLINGTYPE = IngredientType.FILLING;
-    private static final float FILLINGPRICE = 49.5f;
+    private static final String FILLING_NAME = "Наггетс";
+    private static final IngredientType FILLING_TYPE = IngredientType.FILLING;
+    private static final float FILLING_PRICE = 49.5f;
+    private static final float TOTAL_PRICE = 2 * BUN_PRICE + SAUCE_PRICE + FILLING_PRICE;
 
     @Mock
     private Bun bun;
@@ -39,16 +40,16 @@ public class BurgerTest {
     public void setUp() {
         burger = new Burger();
 
-        when(bun.getName()).thenReturn(BUNTYPE);
-        when(bun.getPrice()).thenReturn(BUNPRICE);
+        when(bun.getName()).thenReturn(BUN_TYPE);
+        when(bun.getPrice()).thenReturn(BUN_PRICE);
 
-        when(ingredientSauce.getType()).thenReturn(SAUCETYPE);
-        when(ingredientSauce.getName()).thenReturn(SAUCENAME);
-        when(ingredientSauce.getPrice()).thenReturn(SAUCEPRICE);
+        when(ingredientSauce.getType()).thenReturn(SAUCE_TYPE);
+        when(ingredientSauce.getName()).thenReturn(SAUCE_NAME);
+        when(ingredientSauce.getPrice()).thenReturn(SAUCE_PRICE);
 
-        when(ingredientFilling.getType()).thenReturn(FILLINGTYPE);
-        when(ingredientFilling.getName()).thenReturn(FILLINGNAME);
-        when(ingredientFilling.getPrice()).thenReturn(FILLINGPRICE);
+        when(ingredientFilling.getType()).thenReturn(FILLING_TYPE);
+        when(ingredientFilling.getName()).thenReturn(FILLING_NAME);
+        when(ingredientFilling.getPrice()).thenReturn(FILLING_PRICE);
     }
 
 
@@ -90,7 +91,7 @@ public class BurgerTest {
         burger.setBuns(bun);
         burger.addIngredient(ingredientSauce);
 
-        float expected = 2 * BUNPRICE + SAUCEPRICE;
+        float expected = 2 * BUN_PRICE + SAUCE_PRICE;
         assertEquals(expected, burger.getPrice(), 0.0f);
 
     }
@@ -104,17 +105,15 @@ public class BurgerTest {
 
         String expected = String.format(
                 "(==== %s ====)%n" +
-                        "= %s %s =%n" +
-                        "= %s %s =%n" +
-                        "(==== %s ====)%n" +
-                        "%nPrice: %f%n",
+                        "= sauce %s =%n" +
+                        "= filling %s =%n" +
+                        "(==== %s ====)%n%n" +
+                        "Price: %f%n",
                 bun.getName(),
-                ingredientSauce.getType().toString().toLowerCase(),
                 ingredientSauce.getName(),
-                ingredientFilling.getType().toString().toLowerCase(),
                 ingredientFilling.getName(),
                 bun.getName(),
-                2 * BUNPRICE + SAUCEPRICE + FILLINGPRICE
+                TOTAL_PRICE
         );
         assertEquals(expected, burger.getReceipt());
     }

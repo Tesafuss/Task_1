@@ -6,19 +6,19 @@ import org.junit.Test;
 import static org.junit.Assert.assertEquals;
 
 public class BunTest {
-    private static final String BUNTYPE = "Супер Сырная";
+    private static final String BUN_TYPE = "Супер Сырная";
     private static final float PRICE = 49.9f;
 
     private Bun bun;
 
     @Before
     public void setUp() {
-        bun = new Bun(BUNTYPE, PRICE);
+        bun = new Bun(BUN_TYPE, PRICE);
     }
 
     @Test
     public void getBunNameShouldReturnCorrectName() {
-        assertEquals(BUNTYPE, bun.getName());
+        assertEquals(BUN_TYPE, bun.getName());
     }
 
     @Test
